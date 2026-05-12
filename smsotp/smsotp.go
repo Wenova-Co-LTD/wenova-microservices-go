@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Wenova-Co-LTD/wenova-microservices-go/internal/apiclient"
+	"github.com/Wenova-Co-LTD/wenova-microservices-go/apiclient"
 )
 
 // SendOtpRequest matches the Node SDK payload (token or scriptId required).

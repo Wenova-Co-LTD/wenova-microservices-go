@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Wenova-Co-LTD/wenova-microservices-go/internal/apiclient"
+	"github.com/Wenova-Co-LTD/wenova-microservices-go/apiclient"
 )
 
 // Options carries pluginKey and optional query flags (matches Node SDK).
