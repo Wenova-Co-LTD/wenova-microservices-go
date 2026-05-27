@@ -1,6 +1,6 @@
 # wenova-microservices-go
 
-Go client for **Wenova Microservices**: SMS/OTP (`smsotp`) and WENOVA Link **address** APIs — same HTTP behavior as [`npm-package`](../npm-package) and [`wenova-link`](../wenova-link).
+Go client for **Wenova Microservices**: SMS/OTP (`smsotp`) and WENOVA Link **address** APIs — same HTTP behavior as `wenova-sms-otp` and `wenova-address` from `Wenova-Microservices-dev-api`.
 
 **Module:** `github.com/Wenova-Co-LTD/wenova-microservices-go`
 
@@ -15,7 +15,7 @@ Use `@latest` or a concrete tag after you push tags to GitHub.
 ## Local replace (monorepo / dev)
 
 ```go
-replace github.com/Wenova-Co-LTD/wenova-microservices-go => ../path/to/Wenova-Microservices-dev-api/wenova-go
+replace github.com/Wenova-Co-LTD/wenova-microservices-go => ../path/to/wenova-microservices-go
 ```
 
 ## Use both packages
@@ -37,17 +37,34 @@ func example(ctx context.Context) error {
 		return err
 	}
 
-	_, err = address.GetProvinces(ctx, address.Options{PluginKey: "your-key", KW: "vien"})
+	_, err = address.GetProvinces(ctx, address.Options{
+		PluginKey: "your-key",
+		KW:        "vien",
+		Lang:      "lao",
+	})
 	return err
 }
 ```
+
+### Address options (maps to `wenova-address`)
+
+- `PluginKey` -> query param `key` (required)
+- `KW` -> `kw` (optional)
+- `Lang` -> `lang` (optional: `lao`|`lo`|`en`|`english`|`eng`)
+- `BaseURL` -> overrides `WENOVA_API_URL` / default
+
+### SMS/OTP request (maps to `wenova-sms-otp`)
+
+- Provide at least one of `Token` or `ScriptID`
+- `UsePackage` deducts from SMS package
+- `BaseURL` is optional
 
 ## Packages
 
 | Import path | Role |
 |-------------|------|
 | `.../smsotp` | `POST /sms/package` |
-| `.../address` | `GET /npm-provinces`, `/npm-districts`, `/npm-vilages`, … |
+| `.../address` | `GET /npm-provinces`, `/npm-provinces/{id}`, `/npm-districts/by-province/{provinceId}`, `/npm-districts/{id}`, `/npm-vilages/by-district/{districtId}`, `/npm-vilages/{id}` |
 
 Shared: env **`WENOVA_API_URL`**, default base `https://apimicroservices.wenova.fun`.
 
